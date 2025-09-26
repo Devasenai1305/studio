@@ -43,6 +43,13 @@ export function BmiCalculator() {
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      height_cm: undefined,
+      weight_kg: undefined,
+      height_ft: undefined,
+      height_in: undefined,
+      weight_lb: undefined,
+    },
   });
 
   const calculateBmi = React.useCallback((values: FormValues) => {
@@ -71,6 +78,20 @@ export function BmiCalculator() {
     }
   }, [unit, category?.name]);
 
+  const handleUnitChange = (newUnit: 'metric' | 'imperial') => {
+    setUnit(newUnit);
+    form.reset({
+      height_cm: undefined,
+      weight_kg: undefined,
+      height_ft: undefined,
+      height_in: undefined,
+      weight_lb: undefined,
+    });
+    setBmi(null);
+    setCategory(null);
+    setHealthImplication(null);
+  };
+  
   React.useEffect(() => {
     const subscription = form.watch((values) => {
       calculateBmi(values);
@@ -109,7 +130,7 @@ export function BmiCalculator() {
           <Form {...form}>
             <RadioGroup
               value={unit}
-              onValueChange={(value: 'metric' | 'imperial') => setUnit(value)}
+              onValueChange={handleUnitChange}
               className="flex items-center space-x-4 pt-4"
             >
               <FormItem className="flex items-center space-x-2 space-y-0">
@@ -137,7 +158,7 @@ export function BmiCalculator() {
                         <FormControl>
                           <div className="relative">
                             <Scale className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                            <Input placeholder="e.g. 175" {...field} type="number" className="pl-10" />
+                            <Input placeholder="e.g. 175" {...field} type="number" className="pl-10" value={field.value ?? ''} />
                             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">cm</span>
                           </div>
                         </FormControl>
@@ -154,7 +175,7 @@ export function BmiCalculator() {
                         <FormControl>
                           <div className="relative">
                             <Weight className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                            <Input placeholder="e.g. 70" {...field} type="number" className="pl-10" />
+                            <Input placeholder="e.g. 70" {...field} type="number" className="pl-10" value={field.value ?? ''} />
                              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">kg</span>
                           </div>
                         </FormControl>
@@ -176,7 +197,7 @@ export function BmiCalculator() {
                             <FormControl>
                               <div className="relative">
                                <Scale className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                <Input placeholder="e.g. 5" {...field} type="number" className="pl-10"/>
+                                <Input placeholder="e.g. 5" {...field} type="number" className="pl-10" value={field.value ?? ''} />
                                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">ft</span>
                               </div>
                             </FormControl>
@@ -191,7 +212,7 @@ export function BmiCalculator() {
                           <FormItem className="flex-1">
                             <FormControl>
                               <div className="relative">
-                                <Input placeholder="e.g. 9" {...field} type="number" />
+                                <Input placeholder="e.g. 9" {...field} type="number" value={field.value ?? ''} />
                                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">in</span>
                               </div>
                             </FormControl>
@@ -210,7 +231,7 @@ export function BmiCalculator() {
                         <FormControl>
                           <div className="relative">
                              <Weight className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                            <Input placeholder="e.g. 155" {...field} type="number" className="pl-10" />
+                            <Input placeholder="e.g. 155" {...field} type="number" className="pl-10" value={field.value ?? ''} />
                              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">lb</span>
                           </div>
                         </FormControl>
